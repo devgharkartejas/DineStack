@@ -250,7 +250,7 @@ export default function OwnerSetupView({
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
           {TABLES.map((tbl) => {
-            const tableUrl = `${window.location.origin}/?table=${encodeURIComponent(tbl.id)}`;
+            const tableUrl = `${window.location.origin}/table/${encodeURIComponent(tbl.id)}`;
             return (
               <div
                 key={tbl.id}

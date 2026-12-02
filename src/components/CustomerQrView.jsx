@@ -405,7 +405,7 @@ export default function CustomerQrView({
               </div>
               <div className="p-1.5 bg-white rounded-lg border border-[#dce2da] shrink-0">
                 <QrCodeImage
-                  value={`${window.location.origin}/?table=${encodeURIComponent(selectedTable)}`}
+                  value={`${window.location.origin}/table/${encodeURIComponent(selectedTable)}`}
                   size={64}
                   alt={`${selectedTable} QR`}
                 />
