@@ -22,19 +22,17 @@ export default function SiteFooter() {
           </p>
         </div>
 
-        {/* Product Screens */}
+        {/* Company & Product */}
         <div className="space-y-2">
-          <p className="font-bold text-white uppercase tracking-wider text-[11px]">Platform Screens</p>
+          <p className="font-bold text-white uppercase tracking-wider text-[11px]">Company &amp; Product</p>
           <div className="grid grid-cols-2 gap-1.5">
             {[
               { label: 'Home Page', to: '/' },
+              { label: 'About Us', to: '/#about' },
               { label: 'Plans & Pricing', to: '/pricing' },
-              { label: 'Demo Portal', to: '/portal' },
-              { label: 'Customer QR', to: '/table/Table%204' },
-              { label: 'Manager Counter', to: '/manager' },
-              { label: 'Kitchen KOT', to: '/kitchen' },
-              { label: 'Waiter App', to: '/waiter' },
-              { label: 'Owner Admin', to: '/admin' },
+              { label: 'Book Free Demo', to: '/#contact' },
+              { label: 'Terms & Conditions', to: '/terms' },
+              { label: 'Privacy Policy', to: '/privacy' },
             ].map((l) => (
               <button
                 key={l.to}

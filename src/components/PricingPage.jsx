@@ -28,10 +28,10 @@ export default function PricingPage() {
               <ArrowLeft className="w-3.5 h-3.5" /> Home
             </button>
             <button
-              onClick={() => navigate('/portal')}
+              onClick={() => navigate('/#contact')}
               className="px-4 py-2 rounded-xl gc-btn-orange text-xs font-bold cursor-pointer"
             >
-              Try Live Demo
+              Book Free Demo
             </button>
           </div>
         </div>
@@ -69,8 +69,8 @@ export default function PricingPage() {
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Staff PIN logins &amp; hands-on training</li>
               </ul>
             </div>
-            <button onClick={() => navigate('/portal')} className="w-full py-2.5 rounded-xl border border-[#175540] text-[#175540] font-bold text-xs cursor-pointer">
-              Test Free Demo Now
+            <button onClick={() => navigate('/#contact')} className="w-full py-2.5 rounded-xl border border-[#175540] text-[#175540] font-bold text-xs cursor-pointer">
+              Request Free Trial
             </button>
           </div>
 
@@ -95,8 +95,8 @@ export default function PricingPage() {
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Cancel anytime with 1 month&apos;s notice</li>
               </ul>
             </div>
-            <button onClick={() => navigate('/portal')} className="w-full py-2.5 rounded-xl gc-btn-green font-bold text-xs cursor-pointer">
-              Explore Live Features
+            <button onClick={() => navigate('/#contact')} className="w-full py-2.5 rounded-xl gc-btn-green font-bold text-xs cursor-pointer">
+              Contact Sales for Monthly
             </button>
           </div>
 
@@ -117,8 +117,8 @@ export default function PricingPage() {
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Full sales data export anytime</li>
               </ul>
             </div>
-            <button onClick={() => navigate('/portal')} className="w-full py-2.5 rounded-xl gc-btn-orange font-bold text-xs cursor-pointer">
-              Launch Demo Portal
+            <button onClick={() => navigate('/#contact')} className="w-full py-2.5 rounded-xl gc-btn-orange font-bold text-xs cursor-pointer">
+              Book Demo &amp; Get Started
             </button>
           </div>
         </div>
