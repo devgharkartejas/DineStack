@@ -7,9 +7,9 @@ export const CONTACT_INFO = {
 
 export const INITIAL_BILL_CONFIG = {
   brandName: 'DineStack',
-  restaurantName: 'DineStack Family Dhaba',
-  tagline: 'Pure Veg & Non-Veg Family Restaurant',
-  address: 'Main Station Road, Rahata Taluka',
+  restaurantName: 'DineStack Grand Kitchen',
+  tagline: 'Multi-Cuisine Restaurant & Cafe',
+  address: 'MG Road, Commercial Plaza, Shop 12',
   phone: '8010174426 / 8767304332',
   gstin: '27AABCG1429B1Z5',
   upiId: 'dinestack@upi',

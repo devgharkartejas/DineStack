@@ -18,7 +18,7 @@ export default function SiteFooter() {
             </span>
           </div>
           <p className="text-[#dce8dd]/85 leading-relaxed">
-            Modern QR Table Ordering, Kitchen KOT, Waiter &amp; Billing POS built for local and family restaurants.
+            Cloud Restaurant POS, Table QR Ordering, Kitchen KDS, Waiter App &amp; Analytics for every food business.
           </p>
         </div>
 

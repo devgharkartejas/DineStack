@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DineStack — Complete Website & QR Report</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #202e26;
+      background: #ffffff;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .page-break { page-break-before: always; }
+    .hero {
+      background: #124b39;
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .hero h1 { margin: 0; font-size: 26px; letter-spacing: -0.5px; }
+    .hero h1 span { color: #ffc188; }
+    .hero p { margin: 4px 0 0; color: #dce8dd; font-size: 12px; }
+    .pill {
+      background: #dd651f;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    h2 {
+      color: #124b39;
+      font-size: 16px;
+      margin: 18px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #edf4eb;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card {
+      border: 1px solid #dce2da;
+      background: #f7f8f4;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .card h3 { margin: 0 0 4px; font-size: 13px; color: #183e31; }
+    .card p, .card li { margin: 0; font-size: 11px; color: #4b5850; }
+    .card ul { margin: 6px 0 0; padding-left: 16px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    th {
+      background: #124b39;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+    }
+    td {
+      border-bottom: 1px solid #dce2da;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f7f8f4; }
+    .url { color: #175540; font-weight: 600; word-break: break-all; }
+    .pin {
+      display: inline-block;
+      background: #fff6ec;
+      color: #a44513;
+      border: 1px solid #eebd96;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .qr-card {
+      border: 1.5px solid #dce2da;
+      border-radius: 14px;
+      background: #f7f8f4;
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 12px;
+    }
+    .qr-head {
+      background: #124b39;
+      color: #ffffff;
+      padding: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .qr-head span { color: #ffc188; }
+    .qr-table-pill {
+      display: inline-block;
+      background: #dd651f;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      margin: 10px 0 8px;
+    }
+    .qr-box {
+      position: relative;
+      display: inline-block;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #dce2da;
+    }
+    .qr-box img { display: block; width: 135px; height: 135px; }
+    .qr-logo {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      background: #124b39;
+      color: #ffc188;
+      border: 2px solid #ffffff;
+      font-weight: 900;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-url {
+      font-size: 9px;
+      color: #526057;
+      margin-top: 6px;
+      padding: 0 8px;
+      word-break: break-all;
+    }
+    .footer-note {
+      margin-top: 18px;
+      padding: 10px 14px;
+      background: #edf4eb;
+      border: 1px solid #d9e3d7;
+      border-radius: 10px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1: OVERVIEW & DETAILS -->
+  <div class="hero">
+    <div>
+      <h1>Dine<span>Stack</span> — Complete Website &amp; QR Report</h1>
+      <p>Smart QR Table Ordering, Kitchen KOT, Waiter, Manager Fraud Guard &amp; Owner Analytics</p>
+    </div>
+    <div class="pill">Live: dinestack-d7x.pages.dev</div>
+  </div>
+
+  <h2>1. Website Architecture &amp; Key Features</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Separate End-User Screens</h3>
+      <ul>
+        <li><strong>Home Page (/):</strong> Animated workflow walkthrough, device showcase, security highlights.</li>
+        <li><strong>Pricing Page (/pricing):</strong> Separate transparent pricing (1-month free trial, ₹499/mo, ₹4,999/yr, ₹1,500–₹2,000 setup).</li>
+        <li><strong>Customer QR (/table/Table%20X):</strong> No login required. Veg/Non-Veg/Beverage filters, Half/Full, visible Cart, live status &amp; UPI QR.</li>
+        <li><strong>Manager Counter (/manager):</strong> Accept/Reject orders, Split/Merge bills, Cash+UPI partial payments, Logs &amp; Fraud Guard.</li>
+        <li><strong>Kitchen KOT (/kitchen):</strong> Classifies New Orders vs. Existing Cooking Orders, separate timers for new foods, Sold-Out control.</li>
+        <li><strong>Waiter (/waiter) &amp; Admin (/admin):</strong> Ready-to-serve alerts, Call Waiter, Analytics charts, Operations, Customizable Bill &amp; QR Setup.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Security, Anti-Fraud &amp; Customization</h3>
+      <ul>
+        <li><strong>Role PIN Protection:</strong> Manager (1234), Kitchen (1111), Waiter (2222), Admin (9999).</li>
+        <li><strong>No Permanent Deletion:</strong> Cancelled, unpaid, and rejected bills remain permanently in audit logs.</li>
+        <li><strong>Fraud Guard:</strong> Counter discounts capped at ₹50 with mandatory reason; reopened paid bills are flagged.</li>
+        <li><strong>Customizable Billing:</strong> Restaurant name, GSTIN, UPI ID, footer note, and optional UPI QR on printed bills.</li>
+        <li><strong>Device-Adaptive Layouts:</strong> Mobile sticky Cart drawer, Tablet KOT split-view, Desktop Analytics dashboard.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2. Support Contact &amp; Portal Quick Scan</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Sales &amp; Support Contact Details</h3>
+      <p><strong>Phone / WhatsApp:</strong> 8010174426 / 8767304332</p>
+      <p style="margin-top:4px;"><strong>Email:</strong> devgharkartejas32@gmail.com</p>
+      <p style="margin-top:4px;"><strong>Support Hours:</strong> 10:00 AM – 10:00 PM</p>
+      <p style="margin-top:4px;"><strong>Live Base URL:</strong> <span class="url">https://dinestack-d7x.pages.dev</span></p>
+    </div>
+    <div class="card" style="display:flex;align-items:center;gap:14px;">
+      <img src="data:image/png;base64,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" width="84" height="84" style="border:1px solid #dce2da;border-radius:8px;background:#fff;padding:4px;" />
+      <div>
+        <h3>Scan to Open Demo Portal</h3>
+        <p>Scan this QR to open the central Role Launcher (<span class="url">/portal</span>) on any phone or tablet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: ALL LINKS SEPARATELY LISTED -->
+  <div class="page-break"></div>
+  <h2>3. All Website Links to Visit (Roles, Pages &amp; Tables)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%;">Screen / Role</th>
+        <th style="width:16%;">Access / PIN</th>
+        <th style="width:50%;">Direct URL</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><strong>Home Page (Animated Overview)</strong></td>
+        <td><span class="pin">Public</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/</td>
+      </tr>
+      <tr>
+        <td><strong>Plans & Pricing Website</strong></td>
+        <td><span class="pin">Public</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/pricing</td>
+      </tr>
+      <tr>
+        <td><strong>Role Demo Portal (All Screens)</strong></td>
+        <td><span class="pin">Public</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/portal</td>
+      </tr>
+      <tr>
+        <td><strong>Manager Counter & Fraud Guard</strong></td>
+        <td><span class="pin">PIN: 1234</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/manager</td>
+      </tr>
+      <tr>
+        <td><strong>Kitchen Display (KOT)</strong></td>
+        <td><span class="pin">PIN: 1111</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/kitchen</td>
+      </tr>
+      <tr>
+        <td><strong>Waiter Floor App</strong></td>
+        <td><span class="pin">PIN: 2222</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/waiter</td>
+      </tr>
+      <tr>
+        <td><strong>Admin / Owner (Analytics, Ops & Setup)</strong></td>
+        <td><span class="pin">PIN: 9999</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/admin</td>
+      </tr>
+      <tr>
+        <td><strong>Terms & Conditions</strong></td>
+        <td><span class="pin">Public</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/terms</td>
+      </tr>
+      <tr>
+        <td><strong>Privacy Policy</strong></td>
+        <td><span class="pin">Public</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/privacy</td>
+      </tr>
+      <tr>
+        <td><strong>Customer QR — Table 1</strong></td>
+        <td><span class="pin">No Login</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/table/Table%201</td>
+      </tr>
+      <tr>
+        <td><strong>Customer QR — Table 2</strong></td>
+        <td><span class="pin">No Login</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/table/Table%202</td>
+      </tr>
+      <tr>
+        <td><strong>Customer QR — Table 3</strong></td>
+        <td><span class="pin">No Login</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/table/Table%203</td>
+      </tr>
+      <tr>
+        <td><strong>Customer QR — Table 4</strong></td>
+        <td><span class="pin">No Login</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/table/Table%204</td>
+      </tr>
+      <tr>
+        <td><strong>Customer QR — Table 5</strong></td>
+        <td><span class="pin">No Login</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/table/Table%205</td>
+      </tr>
+      <tr>
+        <td><strong>Customer QR — Table 6</strong></td>
+        <td><span class="pin">No Login</span></td>
+        <td class="url">https://dinestack-d7x.pages.dev/table/Table%206</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 3: ALL TABLE QR CODES -->
+  <div class="page-break"></div>
+  <h2>4. Custom Printable Table QR Codes (DineStack)</h2>
+  <p style="color:#526057;margin:0 0 6px;">Scan any QR code below with a mobile camera to open that table&apos;s live Customer Ordering screen.</p>
+  <div class="qr-grid">
+    
+    <div class="qr-card">
+      <div class="qr-head">Dine<span>Stack</span></div>
+      <div class="qr-table-pill">Table 1</div>
+      <br/>
+      <div class="qr-box">
+        <img src="data:image/png;base64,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" alt="Table 1 QR" />
+        <div class="qr-logo">DS</div>
+      </div>
+      <div style="font-weight:700;font-size:11px;margin-top:6px;color:#183e31;">Scan to View Menu &amp; Order</div>
+      <div class="qr-url">https://dinestack-d7x.pages.dev/table/Table%201</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-head">Dine<span>Stack</span></div>
+      <div class="qr-table-pill">Table 2</div>
+      <br/>
+      <div class="qr-box">
+        <img src="data:image/png;base64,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" alt="Table 2 QR" />
+        <div class="qr-logo">DS</div>
+      </div>
+      <div style="font-weight:700;font-size:11px;margin-top:6px;color:#183e31;">Scan to View Menu &amp; Order</div>
+      <div class="qr-url">https://dinestack-d7x.pages.dev/table/Table%202</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-head">Dine<span>Stack</span></div>
+      <div class="qr-table-pill">Table 3</div>
+      <br/>
+      <div class="qr-box">
+        <img src="data:image/png;base64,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" alt="Table 3 QR" />
+        <div class="qr-logo">DS</div>
+      </div>
+      <div style="font-weight:700;font-size:11px;margin-top:6px;color:#183e31;">Scan to View Menu &amp; Order</div>
+      <div class="qr-url">https://dinestack-d7x.pages.dev/table/Table%203</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-head">Dine<span>Stack</span></div>
+      <div class="qr-table-pill">Table 4</div>
+      <br/>
+      <div class="qr-box">
+        <img src="data:image/png;base64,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" alt="Table 4 QR" />
+        <div class="qr-logo">DS</div>
+      </div>
+      <div style="font-weight:700;font-size:11px;margin-top:6px;color:#183e31;">Scan to View Menu &amp; Order</div>
+      <div class="qr-url">https://dinestack-d7x.pages.dev/table/Table%204</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-head">Dine<span>Stack</span></div>
+      <div class="qr-table-pill">Table 5</div>
+      <br/>
+      <div class="qr-box">
+        <img src="data:image/png;base64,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" alt="Table 5 QR" />
+        <div class="qr-logo">DS</div>
+      </div>
+      <div style="font-weight:700;font-size:11px;margin-top:6px;color:#183e31;">Scan to View Menu &amp; Order</div>
+      <div class="qr-url">https://dinestack-d7x.pages.dev/table/Table%205</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-head">Dine<span>Stack</span></div>
+      <div class="qr-table-pill">Table 6</div>
+      <br/>
+      <div class="qr-box">
+        <img src="data:image/png;base64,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" alt="Table 6 QR" />
+        <div class="qr-logo">DS</div>
+      </div>
+      <div style="font-weight:700;font-size:11px;margin-top:6px;color:#183e31;">Scan to View Menu &amp; Order</div>
+      <div class="qr-url">https://dinestack-d7x.pages.dev/table/Table%206</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>© 2026 DineStack POS. All rights reserved.</span>
+    <span>Contact: 8010174426 / 8767304332 · devgharkartejas32@gmail.com</span>
+  </div>
+</body>
+</html>
