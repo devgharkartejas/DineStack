@@ -34,13 +34,13 @@ export default function SiteFooter() {
               { label: 'Terms & Conditions', to: '/terms' },
               { label: 'Privacy Policy', to: '/privacy' },
             ].map((l) => (
-              <button
+              <a
                 key={l.to}
-                onClick={() => navigate(l.to)}
+                href={l.to}
                 className="text-left text-[#dce8dd] hover:text-[#ffc188] transition cursor-pointer"
               >
                 {l.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function SiteFooter() {
           <p className="font-bold text-white uppercase tracking-wider text-[11px]">Contact &amp; Demo Support</p>
           <p className="flex items-center gap-2">
             <Phone className="w-3.5 h-3.5 text-[#ffc188] shrink-0" />
-            <span>{CONTACT_INFO.phones.join(' / ')}</span>
+            <span className="grid gap-1">{CONTACT_INFO.phones.map(phone => <a key={phone} href={`https://wa.me/91${phone}`}>WhatsApp {phone}</a>)}</span>
           </p>
           <p className="flex items-center gap-2">
             <Mail className="w-3.5 h-3.5 text-[#ffc188] shrink-0" />

@@ -28,7 +28,7 @@ export default function PricingPage() {
               <ArrowLeft className="w-3.5 h-3.5" /> Home
             </button>
             <button
-              onClick={() => navigate('/#contact')}
+              onClick={() => window.location.assign('/#contact')}
               className="px-4 py-2 rounded-xl gc-btn-orange text-xs font-bold cursor-pointer"
             >
               Book Free Demo
@@ -43,7 +43,7 @@ export default function PricingPage() {
             Simple, Honest Restaurant Pricing
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#183e31]">
-            Start With a 1-Month Free Trial
+            Start With a 7-Day Software Trial
           </h1>
           <p className="text-sm sm:text-base text-[#66726b]">
             No expensive hardware lock-in. Works on your existing phone, tablet, or counter computer.
@@ -60,7 +60,7 @@ export default function PricingPage() {
               </span>
               <h2 className="text-xl font-bold text-[#183e31]">Free Trial &amp; Setup</h2>
               <div>
-                <p className="text-3xl font-extrabold text-[#183e31]">₹0 <span className="text-sm font-semibold text-[#66726b]">/ 1st Month</span></p>
+                <p className="text-3xl font-extrabold text-[#183e31]">₹0 <span className="text-sm font-semibold text-[#66726b]">/ first 7 days</span></p>
                 <p className="text-xs text-[#dd651f] font-bold mt-1">One-time Setup: ₹1,500 – ₹2,000</p>
               </div>
               <ul className="space-y-2 text-xs text-[#526057] pt-2 border-t border-[#e5e8e1]">
@@ -69,7 +69,7 @@ export default function PricingPage() {
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Staff PIN logins &amp; hands-on training</li>
               </ul>
             </div>
-            <button onClick={() => navigate('/#contact')} className="w-full py-2.5 rounded-xl border border-[#175540] text-[#175540] font-bold text-xs cursor-pointer">
+            <button onClick={() => window.location.assign('/#contact')} className="w-full py-2.5 rounded-xl border border-[#175540] text-[#175540] font-bold text-xs cursor-pointer">
               Request Free Trial
             </button>
           </div>
@@ -95,7 +95,7 @@ export default function PricingPage() {
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Cancel anytime with 1 month&apos;s notice</li>
               </ul>
             </div>
-            <button onClick={() => navigate('/#contact')} className="w-full py-2.5 rounded-xl gc-btn-green font-bold text-xs cursor-pointer">
+            <button onClick={() => window.location.assign('/#contact')} className="w-full py-2.5 rounded-xl gc-btn-green font-bold text-xs cursor-pointer">
               Contact Sales for Monthly
             </button>
           </div>
@@ -117,7 +117,7 @@ export default function PricingPage() {
                 <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Full sales data export anytime</li>
               </ul>
             </div>
-            <button onClick={() => navigate('/#contact')} className="w-full py-2.5 rounded-xl gc-btn-orange font-bold text-xs cursor-pointer">
+            <button onClick={() => window.location.assign('/#contact')} className="w-full py-2.5 rounded-xl gc-btn-orange font-bold text-xs cursor-pointer">
               Book Demo &amp; Get Started
             </button>
           </div>

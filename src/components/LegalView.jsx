@@ -88,7 +88,7 @@ export default function LegalView({ type }) {
               </p>
               <h2 className="font-bold text-base text-[#183e31]">2. Subscription &amp; Setup</h2>
               <p>
-                Standard plans start at ₹499/month or ₹4,999/year per restaurant after a 1-month free trial, plus a
+                Standard plans start at ₹499/month or ₹4,999/year per restaurant after a 7-day free software trial, plus a
                 one-time setup fee (menu entry, table QR codes, and staff training). Hardware such as printers, tablets,
                 and physical QR stands are billed separately.
               </p>
