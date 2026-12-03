@@ -7,13 +7,16 @@ import {
   Volume2,
   BarChart3,
   Settings,
+  TrendingUp,
 } from 'lucide-react';
-import { RESTAURANT_CONFIG } from './data/posData';
+import { INITIAL_BILL_CONFIG } from './data/posData';
 import { formatBillTitle, nowTime } from './utils/billUtils';
 import { navigate, useSpaPath } from './utils/router';
 import { playAlertBeep } from './utils/soundAlert';
 import { usePosStore } from './store/usePosStore';
 
+import HomePage from './components/HomePage';
+import PricingPage from './components/PricingPage';
 import PortalView from './components/PortalView';
 import StaffLoginGate from './components/StaffLoginGate';
 import CustomerQrView from './components/CustomerQrView';
@@ -21,6 +24,7 @@ import ManagerCounterView from './components/ManagerCounterView';
 import KitchenView from './components/KitchenView';
 import WaiterView from './components/WaiterView';
 import ReportsLogsView from './components/ReportsLogsView';
+import AdminAnalyticsView from './components/AdminAnalyticsView';
 import OwnerSetupView from './components/OwnerSetupView';
 import SiteFooter from './components/SiteFooter';
 import LegalView from './components/LegalView';
@@ -30,9 +34,13 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
       <header className="bg-[#124b39] text-white min-h-[70px] px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#ffdfb3] text-[#184f38] grid place-items-center shrink-0">
+          <button
+            onClick={() => navigate('/')}
+            className="w-10 h-10 rounded-xl bg-[#ffdfb3] text-[#184f38] grid place-items-center shrink-0 cursor-pointer"
+            title="Go to Home Page"
+          >
             <UtensilsCrossed className="w-5 h-5" />
-          </div>
+          </button>
           <div>
             <div className="text-lg font-bold tracking-tight leading-none">
               Dine<span className="text-[#ffc188]">Stack</span> · {title}
@@ -41,13 +49,13 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {rightExtra}
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/portal')}
             className="px-3 py-1.5 rounded-lg bg-[#32634e] text-[#f1f8db] text-xs font-bold inline-flex items-center gap-1.5 hover:brightness-110 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Demo Portal
+            <ArrowLeft className="w-3.5 h-3.5" /> Role Portal
           </button>
           {onLogout && (
             <button
@@ -60,7 +68,9 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-8 py-6 gc-animate-in">{children}</main>
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-8 py-5 sm:py-6 gc-animate-in">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );
@@ -78,9 +88,8 @@ export default function App() {
     updateBillStatus,
   } = usePosStore();
 
-  const { menu, bills, logs, waiterCalls = [] } = state;
+  const { menu, bills, logs, waiterCalls = [], billConfig = INITIAL_BILL_CONFIG } = state;
 
-  // Determine route
   const isTableRoute = path === '/table' || path.startsWith('/table/') || path === '/customer';
   const urlTableFromPath = path.startsWith('/table/')
     ? decodeURIComponent(path.replace('/table/', '')) || null
@@ -89,14 +98,14 @@ export default function App() {
   const [selectedTable, setSelectedTable] = useState(urlTableFromPath || 'Table 4');
   const [activeCustomerBillId, setActiveCustomerBillId] = useState(() => {
     try {
-      const saved = localStorage.getItem('gc_customer_bill_id');
+      const saved = localStorage.getItem('ds_customer_bill_id');
       return saved ? Number(saved) : 12;
     } catch {
       return 12;
     }
   });
   const [selectedManagerBillId, setSelectedManagerBillId] = useState(12);
-  const [adminSubTab, setAdminSubTab] = useState('reports'); // 'reports' | 'setup'
+  const [adminSubTab, setAdminSubTab] = useState('analytics'); // 'analytics' | 'operations' | 'setup'
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -106,9 +115,9 @@ export default function App() {
   useEffect(() => {
     try {
       if (activeCustomerBillId) {
-        localStorage.setItem('gc_customer_bill_id', String(activeCustomerBillId));
+        localStorage.setItem('ds_customer_bill_id', String(activeCustomerBillId));
       } else {
-        localStorage.removeItem('gc_customer_bill_id');
+        localStorage.removeItem('ds_customer_bill_id');
       }
     } catch {
       // Ignore
@@ -120,18 +129,13 @@ export default function App() {
     setTimeout(() => setToast(null), 3200);
   };
 
-  // Play sound alert on Manager / Kitchen when new orders arrive
   const prevPlacedRef = useRef(bills.filter((b) => b.status === 'Placed').length);
   const prevAcceptedRef = useRef(bills.filter((b) => b.status === 'Accepted').length);
   useEffect(() => {
     const placedNow = bills.filter((b) => b.status === 'Placed').length;
     const acceptedNow = bills.filter((b) => b.status === 'Accepted').length;
-    if (path === '/manager' && placedNow > prevPlacedRef.current) {
-      playAlertBeep('order');
-    }
-    if (path === '/kitchen' && acceptedNow > prevAcceptedRef.current) {
-      playAlertBeep('kitchen');
-    }
+    if (path === '/manager' && placedNow > prevPlacedRef.current) playAlertBeep('order');
+    if (path === '/kitchen' && acceptedNow > prevAcceptedRef.current) playAlertBeep('kitchen');
     prevPlacedRef.current = placedNow;
     prevAcceptedRef.current = acceptedNow;
   }, [bills, path]);
@@ -148,11 +152,6 @@ export default function App() {
         status: 'Placed',
         etaMinutes: 15,
         createdAt: nowTime(),
-        deviceLocation: {
-          label: 'Outside Range (~1.8 km away) — Likely Fake!',
-          coords: '19.7810° N, 74.4920° E',
-          isInside: false,
-        },
         gstEnabled: true,
         discount: 0,
         payments: [],
@@ -172,12 +171,18 @@ export default function App() {
         ...prev,
         bills: [fakeOrder, ...prev.bills],
         logs: [
-          { id: `l-${Date.now()}`, time: nowTime(), user: 'System', action: `Simulated fake QR order #${nextId} on Table 6` },
+          {
+            id: `l-${Date.now()}`,
+            time: nowTime(),
+            user: 'System',
+            severity: 'warning',
+            action: `Simulated unverified QR order #${nextId} on empty Table 6`,
+          },
           ...prev.logs,
         ],
       }));
       navigate('/manager');
-      showToast('Fake QR order placed on Table 6 — reject it in Manager Counter!');
+      showToast('Unverified QR order placed on Table 6 — reject it in Manager Counter!');
     } else if (type === 'soldout') {
       commit((prev) => ({
         ...prev,
@@ -198,11 +203,12 @@ export default function App() {
     content = (
       <RoleShell
         title={`Customer QR (${selectedTable})`}
-        subtitle={`${RESTAURANT_CONFIG.name} · No login required`}
+        subtitle={`${billConfig.restaurantName} · No login required`}
       >
         <CustomerQrView
           menu={menu}
           bills={bills}
+          billConfig={billConfig}
           selectedTable={selectedTable}
           setSelectedTable={setSelectedTable}
           activeCustomerBillId={activeCustomerBillId}
@@ -218,9 +224,14 @@ export default function App() {
               showToast('Kitchen already started cooking — ask staff to cancel.');
               return;
             }
-            updateBillStatus(billId, 'Cancelled', 'Customer', `Cancelled ${formatBillTitle(target)} before cooking`, {
-              closeReason: 'Cancelled by customer before cooking',
-            });
+            updateBillStatus(
+              billId,
+              'Cancelled',
+              'Customer',
+              `Cancelled ${formatBillTitle(target)} before cooking`,
+              { closeReason: 'Cancelled by customer before cooking' },
+              'warning'
+            );
             showToast(`Order #${billId} cancelled.`);
           }}
           onCallWaiter={(table) => {
@@ -236,13 +247,12 @@ export default function App() {
         {({ onLogout }) => (
           <RoleShell
             title="Manager Counter"
-            subtitle="Accept QR orders, manual bills, split/merge, Cash & UPI payments"
+            subtitle="Accept QR orders, manual bills, split/merge, Cash & UPI, Fraud Guard"
             onLogout={onLogout}
             rightExtra={
               <button
                 onClick={() => playAlertBeep('order')}
                 className="px-2.5 py-1.5 rounded-lg bg-white/10 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
-                title="Test alert sound"
               >
                 <Volume2 className="w-3.5 h-3.5" /> Sound On
               </button>
@@ -251,6 +261,8 @@ export default function App() {
             <ManagerCounterView
               menu={menu}
               bills={bills}
+              logs={logs}
+              billConfig={billConfig}
               selectedBillId={selectedManagerBillId}
               setSelectedBillId={setSelectedManagerBillId}
               onAcceptOrder={(id) => {
@@ -259,9 +271,14 @@ export default function App() {
                 showToast(`Accepted #${id} — sent to Kitchen!`);
               }}
               onRejectOrder={(id) => {
-                updateBillStatus(id, 'Rejected', 'Manager', `Rejected Bill #${id} as fake outside order`, {
-                  closeReason: 'Rejected (fake/outside order)',
-                });
+                updateBillStatus(
+                  id,
+                  'Rejected',
+                  'Manager',
+                  `Rejected Bill #${id} as fake outside order`,
+                  { closeReason: 'Rejected (fake/outside order)' },
+                  'warning'
+                );
                 showToast(`Rejected fake order #${id}.`);
               }}
               onAddManualItem={(billId, dish, size, price) => {
@@ -299,7 +316,12 @@ export default function App() {
                   ...prev,
                   bills: prev.bills.map((b) =>
                     b.id === billId
-                      ? { ...b, items: b.items.map((i) => (i.uid === uid ? { ...i, qty: i.qty + delta } : i)).filter((i) => i.qty > 0) }
+                      ? {
+                          ...b,
+                          items: b.items
+                            .map((i) => (i.uid === uid ? { ...i, qty: i.qty + delta } : i))
+                            .filter((i) => i.qty > 0),
+                        }
                       : b
                   ),
                 }));
@@ -323,7 +345,16 @@ export default function App() {
                 commit((prev) => ({
                   ...prev,
                   bills: [newBill, ...prev.bills],
-                  logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Manager', action: `Created manual bill ${formatBillTitle(newBill)}` }, ...prev.logs],
+                  logs: [
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Manager',
+                      severity: 'normal',
+                      action: `Created manual bill ${formatBillTitle(newBill)}`,
+                    },
+                    ...prev.logs,
+                  ],
                 }));
                 setSelectedManagerBillId(nextId);
                 showToast(`Created ${formatBillTitle(newBill)}.`);
@@ -338,7 +369,16 @@ export default function App() {
                 commit((prev) => ({
                   ...prev,
                   bills: prev.bills.map((b) => (b.id === id ? { ...b, discount: amt } : b)),
-                  logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Manager', action: `Applied ₹${amt} discount on Bill #${id} (${reason})` }, ...prev.logs],
+                  logs: [
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Manager',
+                      severity: 'warning',
+                      action: `Applied ₹${amt} discount on Bill #${id} (${reason})`,
+                    },
+                    ...prev.logs,
+                  ],
                 }));
                 showToast(`Applied ₹${amt} discount.`);
               }}
@@ -346,7 +386,16 @@ export default function App() {
                 commit((prev) => ({
                   ...prev,
                   bills: prev.bills.map((b) => (b.id === id ? { ...b, table: newTable } : b)),
-                  logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Manager', action: `Moved Bill #${id} to ${newTable}` }, ...prev.logs],
+                  logs: [
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Manager',
+                      severity: 'normal',
+                      action: `Moved Bill #${id} to ${newTable}`,
+                    },
+                    ...prev.logs,
+                  ],
                 }));
                 showToast(`Moved Bill #${id} to ${newTable}.`);
               }}
@@ -361,9 +410,23 @@ export default function App() {
                     const total = Math.max(0, subtotal + gst - (b.discount || 0));
                     const paid = payments.reduce((s, p) => s + p.amount, 0);
                     const isFullyPaid = paid >= total;
-                    return { ...b, payments, status: isFullyPaid ? 'Paid' : b.status, closedAt: isFullyPaid ? nowTime() : undefined };
+                    return {
+                      ...b,
+                      payments,
+                      status: isFullyPaid ? 'Paid' : b.status,
+                      closedAt: isFullyPaid ? nowTime() : undefined,
+                    };
                   }),
-                  logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Manager', action: `Recorded ₹${amount} (${mode}) on Bill #${billId}` }, ...prev.logs],
+                  logs: [
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Manager',
+                      severity: 'normal',
+                      action: `Recorded ₹${amount} (${mode}) on Bill #${billId}`,
+                    },
+                    ...prev.logs,
+                  ],
                 }));
                 showToast(`Recorded ₹${amount} (${mode}) on Bill #${billId}`);
               }}
@@ -374,19 +437,39 @@ export default function App() {
                   ...prev,
                   bills: prev.bills.map((b) => {
                     if (b.id === targetId) {
-                      return { ...b, items: [...b.items, ...source.items], payments: [...(b.payments || []), ...(source.payments || [])] };
+                      return {
+                        ...b,
+                        items: [...b.items, ...source.items],
+                        payments: [...(b.payments || []), ...(source.payments || [])],
+                      };
                     }
                     if (b.id === sourceId) {
                       return { ...b, status: 'Cancelled', closeReason: `Merged into Bill #${targetId}` };
                     }
                     return b;
                   }),
-                  logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Manager', action: `Merged Bill #${sourceId} into Bill #${targetId}` }, ...prev.logs],
+                  logs: [
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Manager',
+                      severity: 'normal',
+                      action: `Merged Bill #${sourceId} into Bill #${targetId}`,
+                    },
+                    ...prev.logs,
+                  ],
                 }));
                 showToast(`Merged #${sourceId} into #${targetId}!`);
               }}
               onCloseBillWithReason={(billId, status, reason) => {
-                updateBillStatus(billId, status, 'Manager', `Marked Bill #${billId} as ${status} (${reason})`, { closeReason: reason });
+                updateBillStatus(
+                  billId,
+                  status,
+                  'Manager',
+                  `Marked Bill #${billId} as ${status} (${reason})`,
+                  { closeReason: reason },
+                  'alert'
+                );
                 showToast(`Bill #${billId} marked ${status}.`);
               }}
               onMarkServed={(id) => {
@@ -404,7 +487,7 @@ export default function App() {
         {({ onLogout }) => (
           <RoleShell
             title="Kitchen Display (KOT)"
-            subtitle="Loud alerts, wait time estimates, Ready & Sold-Out controls"
+            subtitle="New vs. Existing Orders, separate timers, Ready & Sold-Out controls"
             onLogout={onLogout}
             rightExtra={
               <button
@@ -445,7 +528,13 @@ export default function App() {
                       : b
                   ),
                   logs: [
-                    { id: `l-${Date.now()}`, time: nowTime(), user: 'Kitchen', action: `Started cooking newly added items for Bill #${id}` },
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Kitchen',
+                      severity: 'normal',
+                      action: `Started cooking newly added items for Bill #${id}`,
+                    },
                     ...prev.logs,
                   ],
                 }));
@@ -502,12 +591,31 @@ export default function App() {
                   gstEnabled: true,
                   discount: 0,
                   payments: [],
-                  items: [{ uid: `w-${Date.now()}`, menuId: dish.id, name: dish.name, size: 'Full', price: dish.priceFull, qty: 1, note: '' }],
+                  items: [
+                    {
+                      uid: `w-${Date.now()}`,
+                      menuId: dish.id,
+                      name: dish.name,
+                      size: 'Full',
+                      price: dish.priceFull,
+                      qty: 1,
+                      note: '',
+                    },
+                  ],
                 };
                 commit((prev) => ({
                   ...prev,
                   bills: [newBill, ...prev.bills],
-                  logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Waiter', action: `Took manual order ${formatBillTitle(newBill)} -> sent to Kitchen` }, ...prev.logs],
+                  logs: [
+                    {
+                      id: `l-${Date.now()}`,
+                      time: nowTime(),
+                      user: 'Waiter',
+                      severity: 'normal',
+                      action: `Took manual order ${formatBillTitle(newBill)} -> sent to Kitchen`,
+                    },
+                    ...prev.logs,
+                  ],
                 }));
                 showToast(`Sent ${dish.name} for ${table} to Kitchen!`);
               }}
@@ -522,17 +630,25 @@ export default function App() {
         {({ onLogout }) => (
           <RoleShell
             title="Admin / Owner Panel"
-            subtitle="Menu upload, Table QR codes, Day Closing, Stock & Activity Log"
+            subtitle="Separate Analytics, Operations & Day Closing, and Customizable Bill/QR Setup"
             onLogout={onLogout}
             rightExtra={
-              <div className="flex gap-1 bg-[#0e3c2d] p-1 rounded-lg">
+              <div className="flex gap-1 bg-[#0e3c2d] p-1 rounded-lg flex-wrap">
                 <button
-                  onClick={() => setAdminSubTab('reports')}
+                  onClick={() => setAdminSubTab('analytics')}
                   className={`px-2.5 py-1 rounded text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
-                    adminSubTab === 'reports' ? 'bg-white text-[#175540]' : 'text-[#dce8dd]'
+                    adminSubTab === 'analytics' ? 'bg-white text-[#175540]' : 'text-[#dce8dd]'
                   }`}
                 >
-                  <BarChart3 className="w-3.5 h-3.5" /> Reports &amp; Logs
+                  <TrendingUp className="w-3.5 h-3.5" /> Analytics
+                </button>
+                <button
+                  onClick={() => setAdminSubTab('operations')}
+                  className={`px-2.5 py-1 rounded text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
+                    adminSubTab === 'operations' ? 'bg-white text-[#175540]' : 'text-[#dce8dd]'
+                  }`}
+                >
+                  <BarChart3 className="w-3.5 h-3.5" /> Operations &amp; Logs
                 </button>
                 <button
                   onClick={() => setAdminSubTab('setup')}
@@ -540,21 +656,28 @@ export default function App() {
                     adminSubTab === 'setup' ? 'bg-white text-[#175540]' : 'text-[#dce8dd]'
                   }`}
                 >
-                  <Settings className="w-3.5 h-3.5" /> Menu &amp; QR Setup
+                  <Settings className="w-3.5 h-3.5" /> Menu, Bill &amp; QR
                 </button>
               </div>
             }
           >
-            {adminSubTab === 'reports' ? (
+            {adminSubTab === 'analytics' ? (
+              <AdminAnalyticsView bills={bills} menu={menu} />
+            ) : adminSubTab === 'operations' ? (
               <ReportsLogsView
                 bills={bills}
                 menu={menu}
                 logs={logs}
+                billConfig={billConfig}
                 onReopenPaidBill={(billId, reason) => {
-                  updateBillStatus(billId, 'Served', 'Admin', `Reopened Paid Bill #${billId} (${reason})`, {
-                    payments: [],
-                    closeReason: `Reopened: ${reason}`,
-                  });
+                  updateBillStatus(
+                    billId,
+                    'Served',
+                    'Admin',
+                    `Reopened Paid Bill #${billId} (${reason})`,
+                    { payments: [], closeReason: `Reopened: ${reason}` },
+                    'alert'
+                  );
                   showToast(`Bill #${billId} reopened.`);
                 }}
                 onRestockItem={(id, qty) => {
@@ -572,13 +695,20 @@ export default function App() {
             ) : (
               <OwnerSetupView
                 menu={menu}
-                onAddDish={({ name, category, priceFull, priceHalf, stock, image }) => {
+                billConfig={billConfig}
+                onUpdateBillConfig={(patch) => {
+                  commit((prev) => ({
+                    ...prev,
+                    billConfig: { ...(prev.billConfig || INITIAL_BILL_CONFIG), ...patch },
+                  }));
+                }}
+                onAddDish={({ name, category, isVeg, priceFull, priceHalf, stock, image }) => {
                   const newDish = {
                     id: `m-${Date.now()}`,
                     name,
                     category,
                     image,
-                    isVeg: true,
+                    isVeg,
                     priceFull,
                     priceHalf,
                     stock,
@@ -587,7 +717,16 @@ export default function App() {
                   commit((prev) => ({
                     ...prev,
                     menu: [newDish, ...prev.menu],
-                    logs: [{ id: `l-${Date.now()}`, time: nowTime(), user: 'Admin', action: `Added dish "${name}" (₹${priceFull})` }, ...prev.logs],
+                    logs: [
+                      {
+                        id: `l-${Date.now()}`,
+                        time: nowTime(),
+                        user: 'Admin',
+                        severity: 'normal',
+                        action: `Added dish "${name}" (₹${priceFull})`,
+                      },
+                      ...prev.logs,
+                    ],
                   }));
                   showToast(`Added "${name}" to live menu!`);
                 }}
@@ -611,11 +750,7 @@ export default function App() {
         )}
       </StaffLoginGate>
     );
-  } else if (path === '/terms') {
-    content = <LegalView type="terms" />;
-  } else if (path === '/privacy') {
-    content = <LegalView type="privacy" />;
-  } else {
+  } else if (path === '/portal') {
     content = (
       <PortalView
         bills={bills}
@@ -626,13 +761,21 @@ export default function App() {
         onSimulateScenario={handleSimulateScenario}
       />
     );
+  } else if (path === '/pricing') {
+    content = <PricingPage />;
+  } else if (path === '/terms') {
+    content = <LegalView type="terms" />;
+  } else if (path === '/privacy') {
+    content = <LegalView type="privacy" />;
+  } else {
+    content = <HomePage />;
   }
 
   return (
     <>
       {content}
       {toast && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#173f30] text-white px-5 py-2.5 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#173f30] text-white px-5 py-2.5 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2 gc-pop-in">
           <CheckCircle2 className="w-4 h-4 text-[#bdde7f]" />
           <span>{toast}</span>
         </div>

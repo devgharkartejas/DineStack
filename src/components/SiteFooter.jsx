@@ -27,7 +27,9 @@ export default function SiteFooter() {
           <p className="font-bold text-white uppercase tracking-wider text-[11px]">Platform Screens</p>
           <div className="grid grid-cols-2 gap-1.5">
             {[
-              { label: 'Demo Portal', to: '/' },
+              { label: 'Home Page', to: '/' },
+              { label: 'Plans & Pricing', to: '/pricing' },
+              { label: 'Demo Portal', to: '/portal' },
               { label: 'Customer QR', to: '/table/Table%204' },
               { label: 'Manager Counter', to: '/manager' },
               { label: 'Kitchen KOT', to: '/kitchen' },

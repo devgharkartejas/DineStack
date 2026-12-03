@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { X, Printer, CheckCircle2, Split, Merge, AlertCircle } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../data/posData';
+import { INITIAL_BILL_CONFIG } from '../data/posData';
 import { calcBillTotals, formatBillTitle } from '../utils/billUtils';
+import QrCodeImage from './QrCodeImage';
 
-export function ReceiptModal({ bill, onClose }) {
+export function ReceiptModal({ bill, billConfig = INITIAL_BILL_CONFIG, onClose }) {
   if (!bill) return null;
   const { subtotal, gst, discount, total, paid, due } = calcBillTotals(bill);
 
@@ -22,12 +23,12 @@ export function ReceiptModal({ bill, onClose }) {
 
         <div className="p-5 font-mono text-xs text-[#202e26] bg-[#f7f8f4] space-y-3 max-h-[70vh] overflow-y-auto">
           <div className="text-center border-b border-dashed border-[#c9d1c6] pb-3">
-            <p className="font-bold text-sm text-[#183e31]">{RESTAURANT_CONFIG.name}</p>
-            <p>{RESTAURANT_CONFIG.subtitle}</p>
-            <p>{RESTAURANT_CONFIG.address}</p>
-            <p>Ph: {RESTAURANT_CONFIG.phone}</p>
-            {bill.gstEnabled && (
-              <p className="text-[11px] text-[#66726b] mt-0.5">GSTIN: {RESTAURANT_CONFIG.gstin}</p>
+            <p className="font-bold text-sm text-[#183e31]">{billConfig.restaurantName}</p>
+            <p>{billConfig.tagline}</p>
+            <p>{billConfig.address}</p>
+            <p>Ph: {billConfig.phone}</p>
+            {bill.gstEnabled && billConfig.gstin && (
+              <p className="text-[11px] text-[#66726b] mt-0.5">GSTIN: {billConfig.gstin}</p>
             )}
           </div>
 
@@ -96,8 +97,20 @@ export function ReceiptModal({ bill, onClose }) {
             )}
           </div>
 
+          {billConfig.showQrOnBill && (
+            <div className="pt-2 border-t border-dashed border-[#c9d1c6] flex flex-col items-center gap-1.5">
+              <QrCodeImage
+                value={`upi://pay?pa=${billConfig.upiId}&pn=${encodeURIComponent(billConfig.restaurantName)}&am=${due || total}&cu=INR`}
+                size={96}
+                showLogo={false}
+                alt="Bill UPI QR"
+              />
+              <span className="text-[10px] text-[#66726b]">Scan to Pay via UPI ({billConfig.upiId})</span>
+            </div>
+          )}
+
           <p className="text-center text-[11px] text-[#66726b] pt-2 border-t border-dashed border-[#c9d1c6]">
-            UPI ID: {RESTAURANT_CONFIG.upiId} · Thank you!
+            {billConfig.footerNote}
           </p>
         </div>
 

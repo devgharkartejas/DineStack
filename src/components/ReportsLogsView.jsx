@@ -14,6 +14,7 @@ export default function ReportsLogsView({
   bills,
   menu,
   logs,
+  billConfig,
   onReopenPaidBill,
   onRestockItem,
   onOpenManagerBill,
@@ -221,7 +222,7 @@ export default function ReportsLogsView({
         </div>
       </div>
 
-      <ReceiptModal bill={receiptBill} onClose={() => setReceiptBill(null)} />
+      <ReceiptModal bill={receiptBill} billConfig={billConfig} onClose={() => setReceiptBill(null)} />
 
       {reopenTarget && (
         <ReasonModal

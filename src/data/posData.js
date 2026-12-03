@@ -1,27 +1,31 @@
+export const LIVE_BASE_URL = 'https://dinestack-d7x.pages.dev';
+
 export const CONTACT_INFO = {
   phones: ['8010174426', '8767304332'],
   email: 'devgharkartejas32@gmail.com',
 };
 
-export const RESTAURANT_CONFIG = {
+export const INITIAL_BILL_CONFIG = {
   brandName: 'DineStack',
-  name: 'DineStack Family Dhaba',
-  subtitle: 'Pure Veg & Family Restaurant',
+  restaurantName: 'DineStack Family Dhaba',
+  tagline: 'Pure Veg & Non-Veg Family Restaurant',
   address: 'Main Station Road, Rahata Taluka',
   phone: '8010174426 / 8767304332',
-  email: 'devgharkartejas32@gmail.com',
   gstin: '27AABCG1429B1Z5',
   upiId: 'dinestack@upi',
-  planInfo: '₹499/month · Free 1-month trial',
+  footerNote: 'Thank you for dining with us! Visit again.',
+  showQrOnBill: true,
 };
 
 export const CATEGORIES = [
   'All',
   'Main Course',
+  'Non-Veg Specials',
   'Thali & Rice',
   'Roti & Bread',
-  'Snacks',
-  'Drinks & Sweets',
+  'Starters & Snacks',
+  'Beverages',
+  'Desserts',
 ];
 
 export const INITIAL_MENU = [
@@ -31,8 +35,8 @@ export const INITIAL_MENU = [
     category: 'Main Course',
     image: '/assets/paneer.jpg',
     isVeg: true,
-    priceFull: 180,
-    priceHalf: 110,
+    priceFull: 190,
+    priceHalf: 115,
     stock: 14,
     minStock: 4,
   },
@@ -42,10 +46,43 @@ export const INITIAL_MENU = [
     category: 'Main Course',
     image: '/assets/dal.jpg',
     isVeg: true,
-    priceFull: 120,
-    priceHalf: 75,
+    priceFull: 130,
+    priceHalf: 80,
     stock: 18,
     minStock: 5,
+  },
+  {
+    id: 'm13',
+    name: 'Butter Chicken Masala',
+    category: 'Non-Veg Specials',
+    image: '/assets/paneer.jpg',
+    isVeg: false,
+    priceFull: 260,
+    priceHalf: 155,
+    stock: 12,
+    minStock: 4,
+  },
+  {
+    id: 'm14',
+    name: 'Chicken Dum Biryani',
+    category: 'Non-Veg Specials',
+    image: '/assets/biryani.jpg',
+    isVeg: false,
+    priceFull: 220,
+    priceHalf: 130,
+    stock: 15,
+    minStock: 4,
+  },
+  {
+    id: 'm15',
+    name: 'Mutton Handi Curry',
+    category: 'Non-Veg Specials',
+    image: '/assets/dal.jpg',
+    isVeg: false,
+    priceFull: 320,
+    priceHalf: 180,
+    stock: 8,
+    minStock: 3,
   },
   {
     id: 'm3',
@@ -83,7 +120,7 @@ export const INITIAL_MENU = [
   {
     id: 'm6',
     name: 'Masala Dosa',
-    category: 'Snacks',
+    category: 'Starters & Snacks',
     image: '/assets/dosa.jpg',
     isVeg: true,
     priceFull: 85,
@@ -94,7 +131,7 @@ export const INITIAL_MENU = [
   {
     id: 'm7',
     name: 'Idli Sambar (2 pcs)',
-    category: 'Snacks',
+    category: 'Starters & Snacks',
     image: '/assets/idli.jpg',
     isVeg: true,
     priceFull: 60,
@@ -105,7 +142,7 @@ export const INITIAL_MENU = [
   {
     id: 'm8',
     name: 'Kanda Poha',
-    category: 'Snacks',
+    category: 'Starters & Snacks',
     image: '/assets/poha.jpg',
     isVeg: true,
     priceFull: 40,
@@ -116,7 +153,7 @@ export const INITIAL_MENU = [
   {
     id: 'm9',
     name: 'Punjabi Samosa (2 pcs)',
-    category: 'Snacks',
+    category: 'Starters & Snacks',
     image: '/assets/samosa.jpg',
     isVeg: true,
     priceFull: 35,
@@ -127,7 +164,7 @@ export const INITIAL_MENU = [
   {
     id: 'm10',
     name: 'Kulhad Masala Chai',
-    category: 'Drinks & Sweets',
+    category: 'Beverages',
     image: '/assets/chai.jpg',
     isVeg: true,
     priceFull: 20,
@@ -138,7 +175,7 @@ export const INITIAL_MENU = [
   {
     id: 'm11',
     name: 'Sweet Malai Lassi',
-    category: 'Drinks & Sweets',
+    category: 'Beverages',
     image: '/assets/lassi.jpg',
     isVeg: true,
     priceFull: 55,
@@ -147,9 +184,20 @@ export const INITIAL_MENU = [
     minStock: 4,
   },
   {
+    id: 'm16',
+    name: 'Fresh Lime Soda',
+    category: 'Beverages',
+    image: '/assets/lassi.jpg',
+    isVeg: true,
+    priceFull: 45,
+    priceHalf: null,
+    stock: 25,
+    minStock: 5,
+  },
+  {
     id: 'm12',
     name: 'Hot Gulab Jamun (2 pcs)',
-    category: 'Drinks & Sweets',
+    category: 'Desserts',
     image: '/assets/gulab-jamun.jpg',
     isVeg: true,
     priceFull: 45,
@@ -175,15 +223,14 @@ export const INITIAL_BILLS = [
     nickname: 'Rahul',
     type: 'Dine-In',
     source: 'QR',
-    status: 'Preparing', // Placed | Accepted | Preparing | Ready | Served | Paid | Unpaid | Cancelled | Rejected
+    status: 'Preparing',
     etaMinutes: 15,
     createdAt: '12:40 PM',
-    deviceLocation: { label: 'Inside Restaurant (~6m from counter)', coords: '19.7645° N, 74.4762° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [],
     items: [
-      { uid: 'i1', menuId: 'm1', name: 'Paneer Butter Masala', size: 'Full', price: 180, qty: 1, note: 'Less spicy' },
+      { uid: 'i1', menuId: 'm1', name: 'Paneer Butter Masala', size: 'Full', price: 190, qty: 1, note: 'Less spicy' },
       { uid: 'i2', menuId: 'm5', name: 'Tandoori Butter Roti', size: 'Full', price: 25, qty: 4, note: '' },
     ],
   },
@@ -196,12 +243,11 @@ export const INITIAL_BILLS = [
     status: 'Ready',
     etaMinutes: 0,
     createdAt: '12:44 PM',
-    deviceLocation: { label: 'Inside Restaurant (~8m from counter)', coords: '19.7645° N, 74.4763° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [],
     items: [
-      { uid: 'i3', menuId: 'm4', name: 'Veg Dum Biryani', size: 'Full', price: 150, qty: 1, note: 'Extra raita' },
+      { uid: 'i3', menuId: 'm14', name: 'Chicken Dum Biryani', size: 'Full', price: 220, qty: 1, note: 'Extra raita' },
       { uid: 'i4', menuId: 'm11', name: 'Sweet Malai Lassi', size: 'Full', price: 55, qty: 1, note: '' },
     ],
   },
@@ -214,7 +260,6 @@ export const INITIAL_BILLS = [
     status: 'Served',
     etaMinutes: 0,
     createdAt: '12:15 PM',
-    deviceLocation: { label: 'Inside Restaurant (~4m from counter)', coords: '19.7644° N, 74.4761° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [{ mode: 'Cash', amount: 100, time: '12:50 PM' }],
@@ -232,16 +277,14 @@ export const INITIAL_BILLS = [
     status: 'Placed',
     etaMinutes: 15,
     createdAt: 'Just now',
-    deviceLocation: { label: 'Inside Restaurant (~5m from counter)', coords: '19.7645° N, 74.4761° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [],
     items: [
-      { uid: 'i7', menuId: 'm6', name: 'Masala Dosa', size: 'Full', price: 85, qty: 2, note: 'Crispy' },
-      { uid: 'i8', menuId: 'm10', name: 'Kulhad Masala Chai', size: 'Full', price: 20, qty: 2, note: '' },
+      { uid: 'i7', menuId: 'm13', name: 'Butter Chicken Masala', size: 'Half', price: 155, qty: 1, note: 'Medium spicy' },
+      { uid: 'i8', menuId: 'm5', name: 'Tandoori Butter Roti', size: 'Full', price: 25, qty: 3, note: '' },
     ],
   },
-  // Closed Bills from earlier today
   {
     id: 8,
     table: 'Table 3',
@@ -254,7 +297,7 @@ export const INITIAL_BILLS = [
     closedAt: '11:55 AM',
     gstEnabled: true,
     discount: 20,
-    payments: [{ mode: 'UPI', amount: 448, time: '11:55 AM' }],
+    payments: [{ mode: 'UPI', amount: 426, time: '11:55 AM' }],
     items: [
       { uid: 'i9', menuId: 'm3', name: 'Special Village Thali', size: 'Full', price: 190, qty: 2, note: '' },
       { uid: 'i10', menuId: 'm12', name: 'Hot Gulab Jamun (2 pcs)', size: 'Full', price: 45, qty: 1, note: '' },
@@ -281,8 +324,18 @@ export const INITIAL_BILLS = [
 ];
 
 export const INITIAL_LOGS = [
-  { id: 'l1', time: '12:50 PM', user: 'Manager', action: 'Partial Payment ₹100 (Cash) recorded on Table 1 – Priya #10' },
-  { id: 'l2', time: '12:44 PM', user: 'Kitchen', action: 'Marked Table 4 – Amit #13 as Ready' },
-  { id: 'l3', time: '12:41 PM', user: 'Kitchen', action: 'Started cooking Table 4 – Rahul #12 (ETA: 15 mins)' },
-  { id: 'l4', time: '11:55 AM', user: 'Manager', action: 'Applied ₹20 discount & closed Table 3 – Patil Family #8 (Paid ₹448 UPI)' },
+  { id: 'l1', time: '12:50 PM', user: 'Manager', action: 'Partial Payment ₹100 (Cash) recorded on Table 1 – Priya #10', severity: 'normal' },
+  { id: 'l2', time: '12:44 PM', user: 'Kitchen', action: 'Marked Table 4 – Amit #13 as Ready', severity: 'normal' },
+  { id: 'l3', time: '12:41 PM', user: 'Kitchen', action: 'Started cooking Table 4 – Rahul #12 (Timer: 15m)', severity: 'normal' },
+  { id: 'l4', time: '11:55 AM', user: 'Manager', action: 'Applied ₹20 discount & closed Table 3 – Patil Family #8 (Paid ₹426 UPI)', severity: 'warning' },
+];
+
+export const DEMO_WEEKLY_SALES = [
+  { day: 'Mon', sales: 4200, orders: 18 },
+  { day: 'Tue', sales: 3850, orders: 16 },
+  { day: 'Wed', sales: 5100, orders: 22 },
+  { day: 'Thu', sales: 4750, orders: 20 },
+  { day: 'Fri', sales: 6400, orders: 28 },
+  { day: 'Sat', sales: 8900, orders: 39 },
+  { day: 'Sun', sales: 9650, orders: 42 },
 ];

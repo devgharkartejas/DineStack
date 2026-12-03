@@ -58,11 +58,10 @@ export default function LegalView({ type }) {
                 registration is required). Order session data is stored locally in the browser so refreshing the page
                 keeps the active bill intact.
               </p>
-              <h2 className="font-bold text-base text-[#183e31]">2. Order Device Location</h2>
+              <h2 className="font-bold text-base text-[#183e31]">2. Security &amp; Fraud Prevention</h2>
               <p>
-                With user permission, approximate browser location may be checked at order placement solely to help the
-                restaurant manager verify that QR orders originate from inside the restaurant premises and prevent fake
-                outside orders.
+                Staff roles (Manager, Kitchen, Waiter, Admin) are protected by separate PIN logins. Every discount,
+                cancellation, unpaid exit, and reopened bill is logged with timestamp and reason.
               </p>
               <h2 className="font-bold text-base text-[#183e31]">3. Restaurant Data &amp; Audit Safety</h2>
               <p>

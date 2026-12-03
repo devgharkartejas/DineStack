@@ -11,7 +11,6 @@ import {
   UtensilsCrossed,
   Sparkles,
 } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../data/posData';
 import { navigate } from '../utils/router';
 import SiteFooter from './SiteFooter';
 
@@ -87,18 +86,26 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
                 Dine<span className="text-[#ffc188]">Stack</span>
               </div>
               <div className="text-xs text-[#dce8dd] mt-1">
-                Smart Restaurant POS &amp; QR Ordering · {RESTAURANT_CONFIG.planInfo}
+                Separate End-User Role Demo Portal
               </div>
             </div>
           </div>
 
-          <button
-            onClick={onResetDemo}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#32634e] text-[#f1f8db] text-xs font-bold hover:brightness-110 cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset Demo Data
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigate('/')}
+              className="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/20 cursor-pointer"
+            >
+              ← Home
+            </button>
+            <button
+              onClick={onResetDemo}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#32634e] text-[#f1f8db] text-xs font-bold hover:brightness-110 cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset Demo Data
+            </button>
+          </div>
         </div>
       </header>
 
@@ -118,11 +125,12 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#fff6ec] border border-[#eebd96] text-xs space-y-1">
-            <p className="font-bold text-[#a44513]">Suggested Plan (from POS Plan)</p>
-            <p className="text-[#183e31] font-semibold">• ₹499 / month or ₹4,999 / year</p>
-            <p className="text-[#66726b]">• 1 month free trial · ₹2,000 setup</p>
-          </div>
+          <button
+            onClick={() => navigate('/pricing')}
+            className="px-4 py-2.5 rounded-xl bg-[#fff6ec] border border-[#eebd96] text-xs font-bold text-[#a44513] cursor-pointer hover:brightness-95"
+          >
+            View Plans &amp; Pricing →
+          </button>
         </div>
 
         {/* 5 Separate End-User Cards */}

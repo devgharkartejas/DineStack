@@ -3,7 +3,7 @@ import path from 'node:path';
 import QRCode from 'qrcode';
 
 const TABLES = ['Table 1', 'Table 2', 'Table 3', 'Table 4', 'Table 5', 'Table 6'];
-const BASE_URL = 'https://dinestack-demo.pages.dev';
+const BASE_URL = 'https://dinestack-d7x.pages.dev';
 const OUT_DIR = path.resolve('qr-codes');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });

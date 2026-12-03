@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
-import { INITIAL_MENU, INITIAL_BILLS, INITIAL_LOGS } from '../data/posData';
+import { INITIAL_MENU, INITIAL_BILLS, INITIAL_LOGS, INITIAL_BILL_CONFIG } from '../data/posData';
 import { nowTime, formatBillTitle } from '../utils/billUtils';
 
-const STORAGE_KEY = 'gaoncounter_pos_state_v2';
-const CHANNEL_NAME = 'gaoncounter_pos_sync';
+const STORAGE_KEY = 'dinestack_pos_state_v3';
+const CHANNEL_NAME = 'dinestack_pos_sync';
 
 function loadInitialState() {
   try {
@@ -11,7 +11,10 @@ function loadInitialState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.menu) && Array.isArray(parsed.bills)) {
-        return parsed;
+        return {
+          ...parsed,
+          billConfig: parsed.billConfig || INITIAL_BILL_CONFIG,
+        };
       }
     }
   } catch {
@@ -22,6 +25,7 @@ function loadInitialState() {
     bills: INITIAL_BILLS,
     logs: INITIAL_LOGS,
     waiterCalls: [],
+    billConfig: INITIAL_BILL_CONFIG,
   };
 }
 
@@ -37,13 +41,12 @@ export function usePosStore() {
         ch.postMessage({ type: 'SYNC', payload: next });
         ch.close();
       } catch {
-        // Ignore storage quota / BroadcastChannel errors
+        // Ignore storage errors
       }
       return next;
     });
   }, []);
 
-  // Listen for updates from other browser tabs (simulating Supabase Realtime)
   useEffect(() => {
     let ch;
     try {
@@ -54,7 +57,7 @@ export function usePosStore() {
         }
       };
     } catch {
-      // Fallback to storage event
+      // Fallback
     }
     const onStorage = (e) => {
       if (e.key === STORAGE_KEY && e.newValue) {
@@ -73,16 +76,16 @@ export function usePosStore() {
   }, []);
 
   const resetDemoData = () => {
-    const fresh = {
+    commit({
       menu: INITIAL_MENU,
       bills: INITIAL_BILLS,
       logs: INITIAL_LOGS,
       waiterCalls: [],
-    };
-    commit(fresh);
+      billConfig: INITIAL_BILL_CONFIG,
+    });
   };
 
-  const placeQrOrder = ({ existingBillId, table, nickname, items, deviceLocation }) => {
+  const placeQrOrder = ({ existingBillId, table, nickname, items }) => {
     let createdId = existingBillId;
     commit((prev) => {
       if (existingBillId) {
@@ -96,7 +99,6 @@ export function usePosStore() {
             status: nextStatus,
             hasExtraItems: true,
             newBatchEta: 15,
-            deviceLocation: deviceLocation || b.deviceLocation,
             items: [...b.items, ...taggedNew],
           };
         });
@@ -105,6 +107,7 @@ export function usePosStore() {
             id: `l-${Date.now()}`,
             time: nowTime(),
             user: 'Customer',
+            severity: 'normal',
             action: `Added ${items.length} extra item(s) to ${formatBillTitle(target)}`,
           },
           ...prev.logs,
@@ -123,11 +126,6 @@ export function usePosStore() {
         status: 'Placed',
         etaMinutes: 15,
         createdAt: nowTime(),
-        deviceLocation: deviceLocation || {
-          label: 'Inside Restaurant (~7m from counter)',
-          coords: '19.7645° N, 74.4762° E',
-          isInside: true,
-        },
         gstEnabled: true,
         discount: 0,
         payments: [],
@@ -141,6 +139,7 @@ export function usePosStore() {
             id: `l-${Date.now()}`,
             time: nowTime(),
             user: 'Customer',
+            severity: 'normal',
             action: `Placed new QR order ${formatBillTitle(newBill)}`,
           },
           ...prev.logs,
@@ -158,7 +157,7 @@ export function usePosStore() {
         ...(prev.waiterCalls || []),
       ],
       logs: [
-        { id: `l-${Date.now()}`, time: nowTime(), user: 'Customer', action: `Called waiter from ${table}` },
+        { id: `l-${Date.now()}`, time: nowTime(), user: 'Customer', severity: 'normal', action: `Called waiter from ${table}` },
         ...prev.logs,
       ],
     }));
@@ -171,7 +170,7 @@ export function usePosStore() {
     }));
   };
 
-  const updateBillStatus = (billId, status, user, logMsg, extra = {}) => {
+  const updateBillStatus = (billId, status, user, logMsg, extra = {}, severity = 'normal') => {
     commit((prev) => {
       const target = prev.bills.find((b) => b.id === billId);
       let nextMenu = prev.menu;
@@ -186,7 +185,13 @@ export function usePosStore() {
         menu: nextMenu,
         bills: prev.bills.map((b) => (b.id === billId ? { ...b, status, ...extra } : b)),
         logs: [
-          { id: `l-${Date.now()}`, time: nowTime(), user, action: logMsg || `${formatBillTitle(target)} -> ${status}` },
+          {
+            id: `l-${Date.now()}`,
+            time: nowTime(),
+            user,
+            severity,
+            action: logMsg || `${formatBillTitle(target)} -> ${status}`,
+          },
           ...prev.logs,
         ],
       };
