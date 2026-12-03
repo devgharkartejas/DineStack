@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Upload, Plus, QrCode, Printer, Trash2, Check, Sparkles, Link2, Copy, UtensilsCrossed, Receipt } from 'lucide-react';
-import { CATEGORIES, TABLES, LIVE_BASE_URL } from '../data/posData';
+import { CATEGORIES, TABLES } from '../data/posData';
 import QrCodeImage from './QrCodeImage';
 
 const SAMPLE_PHOTOS = [
@@ -29,10 +29,7 @@ export default function OwnerSetupView({
   const [stock, setStock] = useState('20');
   const [image, setImage] = useState('/assets/thali.jpg');
 
-  const qrOrigin =
-    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? LIVE_BASE_URL
-      : window.location.origin;
+  const qrOrigin = window.location.origin;
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];

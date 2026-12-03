@@ -1,4 +1,3 @@
-export const LIVE_BASE_URL = 'https://dinestack-d7x.pages.dev';
 
 export const CONTACT_INFO = {
   phones: ['8010174426', '8767304332'],

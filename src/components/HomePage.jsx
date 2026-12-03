@@ -1,5 +1,3 @@
-import MumbaiHero from './MumbaiHero';
-import './market.css';
 import { CONTACT_INFO } from '../data/posData';
 import React, { useEffect, useState } from 'react';
 import {
@@ -128,7 +126,7 @@ const CORE_FEATURES = [
 ];
 
 const FAQS = [
-  { q: 'How do I try the demo?', a: 'Choose Explore the POS and select a role to try the restaurant workflow.' },
+  { q: 'How do I try the demo?', a: 'Choose a WhatsApp contact below and send your request. Our team will arrange setup and share private access.' },
   { q: 'What do the orders and totals represent?', a: 'The demo uses sample orders. You can also place a test order and follow it through the counter and kitchen.' },
   { q: 'How can I reach the team?', a: 'Use the email address or either WhatsApp number in the contact section below.' },
 ];
@@ -153,8 +151,102 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
-      <MumbaiHero />
+      {/* Industry SaaS Navbar */}
+      <header className="sticky top-0 z-40 bg-[#124b39]/95 backdrop-blur-sm text-white px-4 sm:px-8 py-3.5 border-b border-[#2c6450]">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <button onClick={() => navigate('/')} className="flex items-center gap-2.5 text-left cursor-pointer">
+            <span className="w-10 h-10 rounded-xl bg-[#ffdfb3] text-[#184f38] grid place-items-center">
+              <UtensilsCrossed className="w-5 h-5" />
+            </span>
+            <div>
+              <span className="text-xl font-bold tracking-tight block leading-none">
+                Dine<span className="text-[#ffc188]">Stack</span>
+              </span>
+              <span className="text-[11px] text-[#dce8dd]">Cloud Restaurant POS</span>
+            </div>
+          </button>
+
+          <nav className="hidden md:flex items-center gap-5 text-sm font-semibold text-[#dce8dd]">
+            <a href="#features" className="hover:text-white transition">Features</a>
+            <a href="#outlets" className="hover:text-white transition">Outlets</a>
+            <a href="#contact" className="hover:text-white transition">Contact</a>
+            <a href="#about" className="hover:text-white transition">About Us</a>
+            <a href="#faq" className="hover:text-white transition">FAQ</a>
+            <button onClick={() => navigate('/pricing')} className="hover:text-white transition cursor-pointer">
+              Pricing
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:8010174426"
+              className="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold"
+            >
+              Call: 8010174426
+            </a>
+            <a
+              href="#contact"
+              className="px-4 py-2 rounded-xl gc-btn-orange text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+            >
+              Book Free Demo <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </header>
+
       <main className="flex-1">
+        {/* Hero Section */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-12 pb-12 gc-animate-in">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf4eb] border border-[#d9e3d7] text-[#175540] text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                Cloud-Based POS Software for Restaurants, Cafes &amp; QSRs
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#183e31] leading-tight tracking-tight">
+                All-in-One Restaurant POS &amp; Billing Software
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#526057] leading-relaxed">
+                Manage fast GST billing, Table QR self-ordering, Kitchen Display (KDS), Captain/Waiter operations,
+                and inventory. Message our team to arrange a private walkthrough for your restaurant.
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="#contact"
+                  className="px-6 py-3.5 rounded-xl gc-btn-orange font-bold text-sm inline-flex items-center gap-2"
+                >
+                  Book a Free Demo <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="tel:8010174426"
+                  className="px-6 py-3.5 rounded-xl bg-white border border-[#dce2da] text-[#183e31] font-bold text-sm hover:border-[#175540]"
+                >
+                  Contact Sales: 8010174426
+                </a>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-semibold text-[#526057]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#175540]" /> 7-Day Software Trial
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <WifiOff className="w-4 h-4 text-[#dd651f]" /> Table QR Ordering
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#175540]" /> Guided Setup
+                </span>
+              </div>
+            </div>
+
+            <figure className="lg:col-span-6 overflow-hidden rounded-2xl bg-white shadow-lg">
+              <img src="/assets/thali.jpg" alt="Indian thali served with curry and bread" className="w-full h-64 sm:h-80 object-cover" />
+            </figure>
+          </div>
+        </section>
+
         {/* Outlet Types */}
         <section id="outlets" className="bg-white border-b border-[#dce2da] py-14">
           <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-8">
@@ -190,7 +282,7 @@ export default function HomePage() {
         <section id="features" className="max-w-6xl mx-auto px-4 sm:px-8 py-14 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
-              Features to Try in the Demo
+              Restaurant POS Features
             </h2>
             <p className="text-sm text-[#66726b]">
               Follow a sample order from table to kitchen to checkout.
@@ -278,7 +370,7 @@ export default function HomePage() {
         <section id="about" className="bg-white py-14">
           <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-3">
             <h2 className="text-3xl font-bold text-[#183e31]">About DineStack</h2>
-            <p>DineStack is a new startup building restaurant management software. In this demo, you can place a sample order, follow it to the kitchen, and see how staff prepare a bill.</p>
+            <p>DineStack is a new startup building restaurant management software. During a private demo, you can place a sample order, follow it to the kitchen, and see how staff prepare a bill.</p>
           </div>
         </section>
 
@@ -326,8 +418,7 @@ export default function HomePage() {
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold">Schedule Your Guided Live Demo</h3>
               <p className="text-sm text-[#dce8dd] leading-relaxed">
-                Speak directly with our onboarding team for a personalized walkthrough, custom menu setup, and Table QR
-                demonstration for your restaurant.
+                Send us your restaurant details on WhatsApp. We will reply to arrange setup, staff training, and a private seven-day demo.
               </p>
               <div className="space-y-1.5 text-xs text-[#dce8dd] pt-1">
                 <div className="flex flex-wrap gap-3">{CONTACT_INFO.phones.map(phone => <a key={phone} className="underline" href={`https://wa.me/91${phone}`}>WhatsApp {phone}</a>)}</div>
@@ -358,7 +449,7 @@ export default function HomePage() {
               }}
               className="md:col-span-6 bg-white text-[#202e26] rounded-2xl p-5 space-y-3 text-xs"
             >
-                  <p className="font-bold text-sm text-[#183e31]">Request a Callback</p>
+                  <p className="font-bold text-sm text-[#183e31]">Request a Private Demo</p>
                   <input
                     required
                     type="text"

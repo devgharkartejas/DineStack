@@ -27,7 +27,7 @@ export default function LegalView({ type }) {
             onClick={() => navigate('/')}
             className="px-3.5 py-2 rounded-xl bg-[#32634e] text-[#f1f8db] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Demo Portal
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
           </button>
         </div>
       </header>
@@ -50,7 +50,7 @@ export default function LegalView({ type }) {
             <div className="space-y-4">
               <p>
                 <strong>DineStack</strong> respects the privacy of restaurant owners, staff, and dine-in guests.
-                This interactive demo runs locally in your browser without storing personal data on external servers.
+                Booking details are passed to WhatsApp when you continue from the request form. You choose when to send the message to our team.
               </p>
               <h2 className="font-bold text-base text-[#183e31]">1. Minimal Guest Information</h2>
               <p>
@@ -83,7 +83,7 @@ export default function LegalView({ type }) {
               </p>
               <h2 className="font-bold text-base text-[#183e31]">1. Demo Purpose</h2>
               <p>
-                This website is an interactive product demonstration containing sample dishes, tables, and bills so
+                Approved clients receive access to a separate demonstration with sample dishes, tables, and bills so
                 restaurant owners can evaluate how QR ordering, Kitchen KOT, Waiter, and Billing workflows operate.
               </p>
               <h2 className="font-bold text-base text-[#183e31]">2. Subscription &amp; Setup</h2>

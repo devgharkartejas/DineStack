@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { navigate } from '../utils/router';
-import SiteFooter from './SiteFooter';
+
 
 export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
   const placedCount = bills.filter((b) => b.status === 'Placed').length;
@@ -125,12 +125,7 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
             </p>
           </div>
 
-          <button
-            onClick={() => navigate('/pricing')}
-            className="px-4 py-2.5 rounded-xl bg-[#fff6ec] border border-[#eebd96] text-xs font-bold text-[#a44513] cursor-pointer hover:brightness-95"
-          >
-            View Plans &amp; Pricing →
-          </button>
+
         </div>
 
         {/* 5 Separate End-User Cards */}
@@ -198,7 +193,7 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
           </div>
         </div>
       </main>
-      <SiteFooter />
+
     </div>
   );
 }

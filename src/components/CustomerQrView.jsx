@@ -12,7 +12,7 @@ import {
   ShoppingBag,
   X,
 } from 'lucide-react';
-import { CATEGORIES, TABLES, LIVE_BASE_URL } from '../data/posData';
+import { CATEGORIES, TABLES } from '../data/posData';
 import { calcBillTotals, formatBillTitle, isActiveStatus } from '../utils/billUtils';
 import QrCodeImage from './QrCodeImage';
 
@@ -39,10 +39,7 @@ export default function CustomerQrView({
   const currentBill = bills.find((b) => b.id === activeCustomerBillId);
   const tableBills = bills.filter((b) => b.table === selectedTable && isActiveStatus(b.status));
 
-  const qrOrigin =
-    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? LIVE_BASE_URL
-      : window.location.origin;
+  const qrOrigin = window.location.origin;
 
   const addToDraft = (dish) => {
     if (dish.stock <= 0) return;

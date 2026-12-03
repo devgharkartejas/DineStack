@@ -15,8 +15,6 @@ import { navigate, useSpaPath } from './utils/router';
 import { playAlertBeep } from './utils/soundAlert';
 import { usePosStore } from './store/usePosStore';
 
-import HomePage from './components/HomePage';
-import PricingPage from './components/PricingPage';
 import PortalView from './components/PortalView';
 import StaffLoginGate from './components/StaffLoginGate';
 import CustomerQrView from './components/CustomerQrView';
@@ -26,8 +24,6 @@ import WaiterView from './components/WaiterView';
 import ReportsLogsView from './components/ReportsLogsView';
 import AdminAnalyticsView from './components/AdminAnalyticsView';
 import OwnerSetupView from './components/OwnerSetupView';
-import SiteFooter from './components/SiteFooter';
-import LegalView from './components/LegalView';
 
 function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
   return (
@@ -71,7 +67,7 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-8 py-5 sm:py-6 gc-animate-in">
         {children}
       </main>
-      <SiteFooter />
+
     </div>
   );
 }
@@ -750,7 +746,7 @@ export default function App() {
         )}
       </StaffLoginGate>
     );
-  } else if (path === '/portal') {
+  } else {
     content = (
       <PortalView
         bills={bills}
@@ -761,14 +757,7 @@ export default function App() {
         onSimulateScenario={handleSimulateScenario}
       />
     );
-  } else if (path === '/pricing') {
-    content = <PricingPage />;
-  } else if (path === '/terms') {
-    content = <LegalView type="terms" />;
-  } else if (path === '/privacy') {
-    content = <LegalView type="privacy" />;
-  } else {
-    content = <HomePage />;
+
   }
 
   return (
