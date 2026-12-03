@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { RESTAURANT_CONFIG } from '../data/posData';
 import { navigate } from '../utils/router';
+import SiteFooter from './SiteFooter';
 
 export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
   const placedCount = bills.filter((b) => b.status === 'Placed').length;
@@ -73,9 +74,9 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f7f8f4]">
+    <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
       {/* Header */}
-      <header className="bg-[#124b39] text-white px-4 sm:px-8 py-4">
+      <header className="bg-[#124b39] text-white px-4 sm:px-8 py-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-[#ffdfb3] text-[#184f38] grid place-items-center">
@@ -83,10 +84,10 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
             </div>
             <div>
               <div className="text-2xl font-bold tracking-tight leading-none">
-                Gaon<span className="text-[#ffc188]">Counter</span>
+                Dine<span className="text-[#ffc188]">Stack</span>
               </div>
               <div className="text-xs text-[#dce8dd] mt-1">
-                Separate End-User Demo · {RESTAURANT_CONFIG.planInfo}
+                Smart Restaurant POS &amp; QR Ordering · {RESTAURANT_CONFIG.planInfo}
               </div>
             </div>
           </div>
@@ -101,7 +102,7 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 space-y-8 gc-animate-in">
         {/* Intro */}
         <div className="gc-card p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl space-y-1.5">
@@ -129,7 +130,7 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
           {roles.map((r) => {
             const Icon = r.icon;
             return (
-              <div key={r.id} className="gc-card p-5 flex flex-col justify-between gap-4">
+              <div key={r.id} className="gc-card gc-card-hover p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${r.color}`}>
@@ -189,6 +190,7 @@ export default function PortalView({ bills, onResetDemo, onSimulateScenario }) {
           </div>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

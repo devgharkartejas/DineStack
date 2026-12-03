@@ -1,20 +1,34 @@
 # Dependencies
 node_modules/
+.pnp
+.pnp.js
 
-# Build output
+# Build & Dist Outputs
 dist/
 dist-ssr/
+build/
+*.local
 
 # Cloudflare Wrangler
 .wrangler/
 
-# Environment files
+# Environment & Secrets
 .env
 .env.local
-.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# Editor & OS files
-.vscode/
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS Files
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
 Thumbs.db
-*.log

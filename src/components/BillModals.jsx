@@ -9,7 +9,7 @@ export function ReceiptModal({ bill, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-[#11281e]/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-[#dce2da]">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-[#dce2da] gc-pop-in">
         <div className="px-5 py-3.5 bg-[#124b39] text-white flex items-center justify-between">
           <div className="flex items-center gap-2 font-bold">
             <CheckCircle2 className="w-5 h-5 text-[#bdde7f]" />
@@ -377,7 +377,7 @@ export function ReasonModal({ title, description, confirmLabel, onClose, onConfi
 
   return (
     <div className="fixed inset-0 z-50 bg-[#11281e]/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-[#dce2da]">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden border border-[#dce2da] gc-pop-in">
         <div className="px-5 py-3.5 bg-[#124b39] text-white flex items-center justify-between">
           <div className="flex items-center gap-2 font-bold">
             <AlertCircle className="w-5 h-5 text-[#ffc188]" />

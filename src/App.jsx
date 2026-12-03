@@ -22,18 +22,20 @@ import KitchenView from './components/KitchenView';
 import WaiterView from './components/WaiterView';
 import ReportsLogsView from './components/ReportsLogsView';
 import OwnerSetupView from './components/OwnerSetupView';
+import SiteFooter from './components/SiteFooter';
+import LegalView from './components/LegalView';
 
 function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
-      <header className="bg-[#124b39] text-white min-h-[70px] px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <header className="bg-[#124b39] text-white min-h-[70px] px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#ffdfb3] text-[#184f38] grid place-items-center shrink-0">
             <UtensilsCrossed className="w-5 h-5" />
           </div>
           <div>
             <div className="text-lg font-bold tracking-tight leading-none">
-              Gaon<span className="text-[#ffc188]">Counter</span> · {title}
+              Dine<span className="text-[#ffc188]">Stack</span> · {title}
             </div>
             <div className="text-[11px] text-[#dce8dd] mt-1">{subtitle}</div>
           </div>
@@ -58,7 +60,8 @@ function RoleShell({ title, subtitle, onLogout, rightExtra, children }) {
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-8 py-6">{children}</main>
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-8 py-6 gc-animate-in">{children}</main>
+      <SiteFooter />
     </div>
   );
 }
@@ -78,9 +81,9 @@ export default function App() {
   const { menu, bills, logs, waiterCalls = [] } = state;
 
   // Determine route
-  const isTableRoute = path.startsWith('/table/') || path === '/customer';
+  const isTableRoute = path === '/table' || path.startsWith('/table/') || path === '/customer';
   const urlTableFromPath = path.startsWith('/table/')
-    ? decodeURIComponent(path.replace('/table/', ''))
+    ? decodeURIComponent(path.replace('/table/', '')) || null
     : new URLSearchParams(window.location.search).get('table');
 
   const [selectedTable, setSelectedTable] = useState(urlTableFromPath || 'Table 4');
@@ -145,6 +148,11 @@ export default function App() {
         status: 'Placed',
         etaMinutes: 15,
         createdAt: nowTime(),
+        deviceLocation: {
+          label: 'Outside Range (~1.8 km away) — Likely Fake!',
+          coords: '19.7810° N, 74.4920° E',
+          isInside: false,
+        },
         gstEnabled: true,
         discount: 0,
         payments: [],
@@ -421,6 +429,28 @@ export default function App() {
                 }));
                 showToast(`Wait time set to ${mins} mins for #${id}.`);
               }}
+              onSetNewBatchEta={(id, mins) => {
+                commit((prev) => ({
+                  ...prev,
+                  bills: prev.bills.map((b) => (b.id === id ? { ...b, newBatchEta: mins } : b)),
+                }));
+                showToast(`New items timer set to ${mins} mins for #${id}.`);
+              }}
+              onStartNewBatch={(id) => {
+                commit((prev) => ({
+                  ...prev,
+                  bills: prev.bills.map((b) =>
+                    b.id === id
+                      ? { ...b, status: 'Preparing', items: b.items.map((i) => ({ ...i, isNewBatch: false })) }
+                      : b
+                  ),
+                  logs: [
+                    { id: `l-${Date.now()}`, time: nowTime(), user: 'Kitchen', action: `Started cooking newly added items for Bill #${id}` },
+                    ...prev.logs,
+                  ],
+                }));
+                showToast(`Started cooking new items for #${id}!`);
+              }}
               onMarkReady={(id) => {
                 updateBillStatus(id, 'Ready', 'Kitchen', `Marked Bill #${id} as Ready`);
                 showToast(`Bill #${id} is Ready to serve!`);
@@ -581,6 +611,10 @@ export default function App() {
         )}
       </StaffLoginGate>
     );
+  } else if (path === '/terms') {
+    content = <LegalView type="terms" />;
+  } else if (path === '/privacy') {
+    content = <LegalView type="privacy" />;
   } else {
     content = (
       <PortalView

@@ -82,15 +82,23 @@ export function usePosStore() {
     commit(fresh);
   };
 
-  const placeQrOrder = ({ existingBillId, table, nickname, items }) => {
+  const placeQrOrder = ({ existingBillId, table, nickname, items, deviceLocation }) => {
     let createdId = existingBillId;
     commit((prev) => {
       if (existingBillId) {
         const target = prev.bills.find((b) => b.id === existingBillId);
         const bills = prev.bills.map((b) => {
           if (b.id !== existingBillId) return b;
+          const taggedNew = items.map((i) => ({ ...i, isNewBatch: true }));
           const nextStatus = b.status === 'Served' || b.status === 'Ready' ? 'Accepted' : b.status;
-          return { ...b, status: nextStatus, items: [...b.items, ...items] };
+          return {
+            ...b,
+            status: nextStatus,
+            hasExtraItems: true,
+            newBatchEta: 15,
+            deviceLocation: deviceLocation || b.deviceLocation,
+            items: [...b.items, ...taggedNew],
+          };
         });
         const logs = [
           {
@@ -115,6 +123,11 @@ export function usePosStore() {
         status: 'Placed',
         etaMinutes: 15,
         createdAt: nowTime(),
+        deviceLocation: deviceLocation || {
+          label: 'Inside Restaurant (~7m from counter)',
+          coords: '19.7645° N, 74.4762° E',
+          isInside: true,
+        },
         gstEnabled: true,
         discount: 0,
         payments: [],

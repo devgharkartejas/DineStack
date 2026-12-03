@@ -20,26 +20,71 @@
   }
 }
 
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gc-animate-in {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gc-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .gc-card {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.gc-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgba(18, 75, 57, 0.16);
+  border-color: #b7c7b5;
 }
 
 .gc-btn-green {
   background-color: var(--green);
   color: #ffffff;
+  transition: transform 0.12s ease, filter 0.15s ease;
 }
 .gc-btn-green:hover {
-  filter: brightness(0.95);
+  filter: brightness(0.94);
+}
+.gc-btn-green:active {
+  transform: scale(0.98);
 }
 
 .gc-btn-orange {
   background-color: var(--orange);
   color: #ffffff;
+  transition: transform 0.12s ease, filter 0.15s ease;
 }
 .gc-btn-orange:hover {
-  filter: brightness(0.95);
+  filter: brightness(0.94);
+}
+.gc-btn-orange:active {
+  transform: scale(0.98);
 }
 
 .gc-pale {

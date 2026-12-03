@@ -1,10 +1,17 @@
+export const CONTACT_INFO = {
+  phones: ['8010174426', '8767304332'],
+  email: 'devgharkartejas32@gmail.com',
+};
+
 export const RESTAURANT_CONFIG = {
-  name: 'Gaon Counter Dhaba',
+  brandName: 'DineStack',
+  name: 'DineStack Family Dhaba',
   subtitle: 'Pure Veg & Family Restaurant',
   address: 'Main Station Road, Rahata Taluka',
-  phone: '+91 98230 11223',
+  phone: '8010174426 / 8767304332',
+  email: 'devgharkartejas32@gmail.com',
   gstin: '27AABCG1429B1Z5',
-  upiId: 'gaoncounter@upi',
+  upiId: 'dinestack@upi',
   planInfo: '₹499/month · Free 1-month trial',
 };
 
@@ -171,6 +178,7 @@ export const INITIAL_BILLS = [
     status: 'Preparing', // Placed | Accepted | Preparing | Ready | Served | Paid | Unpaid | Cancelled | Rejected
     etaMinutes: 15,
     createdAt: '12:40 PM',
+    deviceLocation: { label: 'Inside Restaurant (~6m from counter)', coords: '19.7645° N, 74.4762° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [],
@@ -188,6 +196,7 @@ export const INITIAL_BILLS = [
     status: 'Ready',
     etaMinutes: 0,
     createdAt: '12:44 PM',
+    deviceLocation: { label: 'Inside Restaurant (~8m from counter)', coords: '19.7645° N, 74.4763° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [],
@@ -205,6 +214,7 @@ export const INITIAL_BILLS = [
     status: 'Served',
     etaMinutes: 0,
     createdAt: '12:15 PM',
+    deviceLocation: { label: 'Inside Restaurant (~4m from counter)', coords: '19.7644° N, 74.4761° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [{ mode: 'Cash', amount: 100, time: '12:50 PM' }],
@@ -222,6 +232,7 @@ export const INITIAL_BILLS = [
     status: 'Placed',
     etaMinutes: 15,
     createdAt: 'Just now',
+    deviceLocation: { label: 'Inside Restaurant (~5m from counter)', coords: '19.7645° N, 74.4761° E', isInside: true },
     gstEnabled: true,
     discount: 0,
     payments: [],

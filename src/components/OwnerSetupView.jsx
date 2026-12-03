@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Upload, Plus, QrCode, Printer, Trash2, Check, Sparkles } from 'lucide-react';
+import { Upload, Plus, QrCode, Printer, Trash2, Check, Sparkles, Link2, Copy, UtensilsCrossed } from 'lucide-react';
 import { CATEGORIES, TABLES, RESTAURANT_CONFIG } from '../data/posData';
 import QrCodeImage from './QrCodeImage';
 
@@ -254,22 +254,85 @@ export default function OwnerSetupView({
             return (
               <div
                 key={tbl.id}
-                className="p-3.5 rounded-xl border border-[#dce2da] bg-[#f7f8f4] text-center space-y-2 flex flex-col items-center justify-between"
+                className="p-3 rounded-xl border border-[#dce2da] bg-[#f7f8f4] text-center space-y-2 flex flex-col items-center justify-between"
               >
-                <div className="text-xs font-bold text-[#183e31]">{tbl.id}</div>
-
-                {/* Real Scannable QR Code */}
-                <div className="p-2 bg-white rounded-xl border border-[#dce2da]">
-                  <QrCodeImage value={tableUrl} size={104} alt={`${tbl.id} QR Code`} />
+                {/* Brand Logo + Table No Header */}
+                <div className="w-full flex items-center justify-between px-1">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#124b39]">
+                    <span className="w-4 h-4 rounded bg-[#124b39] text-[#ffdfb3] grid place-items-center">
+                      <UtensilsCrossed className="w-2.5 h-2.5" />
+                    </span>
+                    DineStack
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#dd651f] text-white text-[10px] font-bold">
+                    {tbl.id}
+                  </span>
                 </div>
 
-                <p className="text-[11px] text-[#66726b] font-semibold">Scan to Order</p>
+                {/* Real Scannable QR Code with Center Logo & Table Label */}
+                <div className="p-2 bg-white rounded-xl border border-[#dce2da]">
+                  <QrCodeImage
+                    value={tableUrl}
+                    size={104}
+                    alt={`${tbl.id} QR Code`}
+                    showLogo={true}
+                    tableLabel={tbl.id}
+                  />
+                </div>
+
+                <p className="text-[10px] text-[#66726b] font-semibold">
+                  {RESTAURANT_CONFIG.name} · Scan to Order
+                </p>
 
                 <button
                   onClick={() => onTestTableQr(tbl.id)}
                   className="w-full py-1.5 rounded-lg bg-white border border-[#dce2da] text-[11px] font-bold text-[#175540] hover:border-[#175540] cursor-pointer inline-flex items-center justify-center gap-1"
                 >
                   <Check className="w-3 h-3" /> Test This QR
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* All Direct Website Links */}
+      <div className="gc-card p-5 space-y-3">
+        <h3 className="font-bold text-lg text-[#183e31] flex items-center gap-2">
+          <Link2 className="w-5 h-5 text-[#175540]" />
+          All End-User &amp; Table Links
+        </h3>
+        <p className="text-xs text-[#66726b]">
+          Share or bookmark these direct links for each role and each table.
+        </p>
+
+        <div className="grid sm:grid-cols-2 gap-2.5 text-xs">
+          {[
+            { label: 'Demo Portal (All Roles)', path: '/' },
+            { label: 'Manager Counter (PIN: 1234)', path: '/manager' },
+            { label: 'Kitchen Display KOT (PIN: 1111)', path: '/kitchen' },
+            { label: 'Waiter Floor App (PIN: 2222)', path: '/waiter' },
+            { label: 'Admin / Owner Panel (PIN: 9999)', path: '/admin' },
+            ...TABLES.map((tbl) => ({
+              label: `Customer QR — ${tbl.id}`,
+              path: `/table/${encodeURIComponent(tbl.id)}`,
+            })),
+          ].map((item) => {
+            const fullUrl = `${window.location.origin}${item.path}`;
+            return (
+              <div
+                key={item.path}
+                className="p-2.5 rounded-xl border border-[#dce2da] bg-[#f7f8f4] flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <p className="font-bold text-[#183e31]">{item.label}</p>
+                  <p className="text-[11px] text-[#66726b] truncate">{fullUrl}</p>
+                </div>
+                <button
+                  onClick={() => navigator.clipboard?.writeText(fullUrl)}
+                  className="px-2.5 py-1.5 rounded-lg bg-white border border-[#dce2da] font-bold text-[#175540] inline-flex items-center gap-1 shrink-0 cursor-pointer hover:border-[#175540]"
+                >
+                  <Copy className="w-3 h-3" /> Copy
                 </button>
               </div>
             );

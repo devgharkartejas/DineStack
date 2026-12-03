@@ -16,6 +16,8 @@ import {
   UserX,
   ArrowRightLeft,
   BellRing,
+  MapPin,
+  AlertTriangle,
 } from 'lucide-react';
 import { CATEGORIES, TABLES } from '../data/posData';
 import { calcBillTotals, formatBillTitle, isActiveStatus } from '../utils/billUtils';
@@ -79,11 +81,27 @@ export default function ManagerCounterView({
                 key={order.id}
                 className="bg-white rounded-xl border border-[#eebd96] p-3 flex flex-wrap items-center justify-between gap-3"
               >
-                <div>
+                <div className="space-y-1">
                   <p className="font-bold text-sm text-[#183e31]">{formatBillTitle(order)}</p>
                   <p className="text-xs text-[#66726b]">
                     {order.items.map((i) => `${i.qty}x ${i.name}`).join(', ')} · ₹{calcBillTotals(order).total}
                   </p>
+                  {order.deviceLocation && (
+                    <p
+                      className={`text-[11px] font-bold inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${
+                        order.deviceLocation.isInside
+                          ? 'bg-[#edf4eb] text-[#175540]'
+                          : 'bg-red-50 text-red-700 border border-red-200'
+                      }`}
+                    >
+                      {order.deviceLocation.isInside ? (
+                        <MapPin className="w-3 h-3" />
+                      ) : (
+                        <AlertTriangle className="w-3 h-3" />
+                      )}
+                      {order.deviceLocation.label} ({order.deviceLocation.coords})
+                    </p>
+                  )}
                 </div>
                 <div className="flex gap-2">
                   <button
@@ -272,28 +290,45 @@ export default function ManagerCounterView({
 
               {currentBill ? (
                 <>
-                  {/* Status & Table Change Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="px-2.5 py-1 rounded-full font-bold bg-[#fff1df] text-[#98501b]">
-                      Status: {currentBill.status}
-                    </span>
+                  {/* Status, Device Location & Table Change Row */}
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="px-2.5 py-1 rounded-full font-bold bg-[#fff1df] text-[#98501b]">
+                        Status: {currentBill.status}
+                      </span>
 
-                    <div className="flex items-center gap-1.5">
-                      <ArrowRightLeft className="w-3.5 h-3.5 text-[#66726b]" />
-                      <select
-                        value={currentBill.table}
-                        onChange={(e) => onChangeTable(currentBill.id, e.target.value)}
-                        className="p-1 rounded border border-[#dce2da] bg-white font-semibold"
-                        title="Change Table"
-                      >
-                        {TABLES.map((t) => (
-                          <option key={t.id} value={t.id}>
-                            Move to {t.id}
-                          </option>
-                        ))}
-                        <option value="Takeaway">Takeaway</option>
-                      </select>
+                      <div className="flex items-center gap-1.5">
+                        <ArrowRightLeft className="w-3.5 h-3.5 text-[#66726b]" />
+                        <select
+                          value={currentBill.table}
+                          onChange={(e) => onChangeTable(currentBill.id, e.target.value)}
+                          className="p-1 rounded border border-[#dce2da] bg-white font-semibold"
+                          title="Change Table"
+                        >
+                          {TABLES.map((t) => (
+                            <option key={t.id} value={t.id}>
+                              Move to {t.id}
+                            </option>
+                          ))}
+                          <option value="Takeaway">Takeaway</option>
+                        </select>
+                      </div>
                     </div>
+
+                    {currentBill.deviceLocation && (
+                      <div
+                        className={`text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5 ${
+                          currentBill.deviceLocation.isInside
+                            ? 'bg-[#edf4eb] text-[#175540]'
+                            : 'bg-red-50 text-red-700 border border-red-200'
+                        }`}
+                      >
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          Order Device: {currentBill.deviceLocation.label} ({currentBill.deviceLocation.coords})
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Items List with Thumbnails */}
